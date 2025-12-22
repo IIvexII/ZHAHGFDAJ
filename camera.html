@@ -766,6 +766,18 @@
 
 
     <main id="main" class="main" role="main" data-page-type="overview">
+
+      <section
+        id="design"
+        class="section section-product-viewer background-alt no-pad-top"
+        data-anim-scroll-group="Product Viewer"
+        data-deep-link="design"
+        data-aap-hide-kf='{"start": "a0t - 75vh", "end": "a0b - 75vh", "anchors": [".section-product-viewer"]}'
+        data-analytics-section-engagement="name:product viewer"
+        data-component-list="StaggeredFadeIn"
+      >
+        <div class="gradient-transition"></div>
+      </section>
       <section
         id="cameras"
         class="section section-cameras section-product-story no-pad-top"
@@ -1718,5 +1730,31 @@
       charset="utf-8"
     ></script>
 
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.2,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("gradient-show");
+            } else {
+              // Optional: remove if you want it to replay every time it enters
+              entry.target.classList.remove("gradient-show");
+            }
+          });
+        }, observerOptions);
+
+        // Target the specific gradient headline elements
+        const targets = document.querySelectorAll(".gradient-wrapper[data-gradient-headline]");
+        targets.forEach((target) => {
+          observer.observe(target);
+        });
+      });
+    </script>
   </body>
 </html>
